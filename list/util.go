@@ -56,6 +56,18 @@ func AllFunc[T any](in []T, isOkay func(in T) bool) bool {
 			return false
 		}
 	}
-
 	return true
+}
+
+type Pair[K comparable, V any] struct {
+	Key   K
+	Value V
+}
+
+func MapToKeyValuePairs[K comparable, V any](inp map[K]V) []Pair[K, V] {
+	result := make([]Pair[K, V], 0, len(inp))
+	for key, value := range inp {
+		result = append(result, Pair[K, V]{key, value})
+	}
+	return result
 }
