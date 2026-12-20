@@ -98,6 +98,14 @@ func ReadStringMatrixFromFile(filenme string) ([][]string, error) {
 	return result, nil
 }
 
+func MakeMatrixFromStringSlice(lines []string) ([][]string, error) {
+	result := make([][]string, len(lines))
+	for i, line := range lines {
+		result[i] = StringToCharSlice(line)
+	}
+	return result, nil
+}
+
 func ReadIntMatrixFromFile(filenme string) ([][]int, error) {
 	lines, err := GetFileAsListOfStrings(filenme)
 	if err != nil {
