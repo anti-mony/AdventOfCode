@@ -63,6 +63,18 @@ func MakeMatrix[T any](rows, cols int) [][]T {
 	return result
 }
 
+func MakeMatrixWithDefault[T any](rows, cols int, val T) [][]T {
+	result := make([][]T, rows)
+	for i := 0; i < rows; i++ {
+		row := make([]T, cols)
+		for j := 0; j < cols; j++ {
+			row[j] = val
+		}
+		result[i] = row
+	}
+	return result
+}
+
 // AreEqual compares two matrices and returns a bool
 func AreEqual[T comparable](a [][]T, b [][]T) bool {
 	if len(a) != len(b) {

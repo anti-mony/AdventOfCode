@@ -5,6 +5,7 @@ import (
 	"log"
 	"os"
 
+	"advent.of.code/grid"
 	"advent.of.code/util"
 )
 
@@ -62,7 +63,24 @@ func countSq(mat [][]string, x, y int) int {
 }
 
 func Q2(inp InputType) int {
-	return -1
+	res := 0
+	for _, matrix := range inp {
+		result, rows, cols := 0, len(matrix), len(matrix[0])
+		for i := range len(matrix) {
+			for j := range len(matrix[i]) {
+				if matrix[i][j] == "#" {
+					squares := GetPotentialSquares(rows, cols, i, j)
+					for _, sq := range squares {
+						if matrix[sq[0].X][sq[0].Y] == "#" && matrix[sq[1].X][sq[1].Y] == "#" && matrix[sq[2].X][sq[2].Y] == "#" && matrix[sq[3].X][sq[3].Y] == "#" {
+							result += 1
+						}
+					}
+				}
+			}
+		}
+		res += result
+	}
+	return res
 }
 
 func parseInput(filename string) (InputType, error) {
@@ -84,4 +102,26 @@ func parseInput(filename string) (InputType, error) {
 	}
 
 	return result, nil
+}
+
+func GetPotentialSquares(rows, cols, x, y int) [][]grid.Coordinate {
+	squares := make([][]grid.Coordinate, 0, 0)
+	maxSide := max(rows, cols)
+	for side := 1; side < maxSide; side++ {
+		for rotation := 0; rotation < side; rotation++ {
+			square := make([]grid.Coordinate, 0, 4)
+
+			if x < 0 || y-rotation < 0 || x+side >= rows || y-rotation+side >= cols {
+				continue
+			}
+
+			square = append(square,
+				grid.NewCoordinate(x, y),                        // Top Left
+				grid.NewCoordinate(x+rotation, y+side-rotation), // Top Right
+				grid.NewCoordinate(x+side, y+side-2*rotation),   // Bottom Right
+				grid.NewCoordinate(x+side-rotation, y-rotation)) // Bottom Left
+			squares = append(squares, square)
+		}
+	}
+	return squares
 }
